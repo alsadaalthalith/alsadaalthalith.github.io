@@ -8,7 +8,7 @@ const keep = { get: k => { try { return sessionStorage.getItem(k) || ''; } catch
 const kind = () => form.elements.kind.value;
 const note = (text, bad) => { $('note').textContent = text; $('note').classList.toggle('bad', !!bad); };
 const hint = text => { $('hint').textContent = text; $('hint').hidden = !text; if (text) msg.setAttribute('aria-invalid', 'true'); else msg.removeAttribute('aria-invalid'); };
-const count = () => { const left = MAX - msg.value.length; $('count').hidden = left > 150; $('count').textContent = left ? 'بقي ' + left + ' حرفًا' : 'بلغت رسالتك أقصى طول'; };
+const count = () => { const left = MAX - msg.value.length; $('count').hidden = left > 150; $('count').textContent = left ? 'الحروف المتبقية: ' + left : 'بلغت رسالتك أقصى طول'; };
 const tip = () => { $('tip').hidden = kind() !== 'مشكلة'; };
 const lock = on => { busy = on; $('send').setAttribute('aria-disabled', on); $('spin').hidden = !on; $('label').textContent = on ? 'نرسل رسالتك' : 'أرسل الرسالة'; msg.readOnly = on; };
 
