@@ -133,9 +133,35 @@ books.forEach(b => {
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) books.forEach(b => b.stop()); });
 
-/* ---------- الشريط على الجوال: تخرج الصفحات من خلف الغلاف ---------- */
+/* ---------- الصور على الجوال: صفحة مع كل سحبة، ونقاط تبيّن مكانها ---------- */
 
-if (!calm.matches) all('.strip').forEach(strip => {
+const phone = matchMedia('(max-width: 39.99rem)');
+let nudged = false;
+all('.strip').forEach(strip => {
+  const items = all('li', strip), dots = all('.dots button', strip.parentNode);
+  let now = -1, frame = 0;
+  const gap = () => Math.abs(items[1].offsetLeft - items[0].offsetLeft) || 1;
+  const paint = () => {
+    frame = 0;
+    const n = Math.min(items.length - 1, Math.round(Math.abs(strip.scrollLeft) / gap()));
+    if (n === now) return;
+    now = n;
+    items.forEach((li, k) => li.classList.toggle('now', k === n));
+    dots.forEach((d, k) => { if (k === n) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+  };
+  strip.addEventListener('scroll', () => { nudged = true; frame = frame || requestAnimationFrame(paint); }, { passive: true });
+  dots.forEach((d, k) => { d.onclick = () => strip.scrollTo({ left: -k * gap(), behavior: calm.matches ? 'auto' : 'smooth' }); });
+  paint();
+  // إشارة واحدة خفيفة عند أول ظهور تدل على السحب
+  if (!calm.matches && phone.matches) inView(strip, () => {
+    if (nudged) return;
+    nudged = true;
+    animate(items, { x: [0, 30, 0] }, { duration: 1, delay: .5, ease: 'easeInOut' });
+  }, { amount: .7 });
+});
+
+// الأجهزة اللوحية والنوافذ الضيقة: تخرج الصفحات من خلف الغلاف
+if (!calm.matches && !phone.matches) all('.strip').forEach(strip => {
   const items = all('li', strip).slice(1, 3);
   if (isWide()) return;
   items.forEach(li => { li.style.opacity = 0; });

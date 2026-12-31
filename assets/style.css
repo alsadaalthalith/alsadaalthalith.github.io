@@ -60,7 +60,7 @@ header{padding-top:1.4rem!important;text-align:center}
 .page{display:block;width:100%;padding:0;border:0;border-radius:.4rem;overflow:hidden;background:#fff;box-shadow:0 .3rem .9rem rgba(0,0,0,.28);cursor:zoom-in}
 .page img{width:100%}
 .page:focus-visible,.arrow:focus-visible,.strip:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.book,.turn{display:none}
+.book,.turn,.dots{display:none}
 
 /* الحاسوب: تتّسع الأجندة وتُفتح */
 .wide header{display:flex;align-items:center;justify-content:space-between;gap:2rem;text-align:right}
@@ -191,4 +191,31 @@ html:has(dialog[open]){overflow:hidden}
   .wide .ag{transition:none}
   .wide .ag .info,.wide .on .turn{animation:none}
   .spin{animation-duration:3s}
+}
+
+/* الجوال وحده: الغلاف في الوسط وصفحة مع كل سحبة. ما فوق 640 نقطة لا يتأثر */
+@media (max-width:39.99rem){
+  .shelf{gap:0}
+  .ag{display:grid;grid-template-columns:minmax(0,1fr);padding:1.6rem 0 1.75rem}
+  .info{display:contents}
+  .info>*{grid-area:auto;margin-inline:1.25rem}
+  .ag h3{font-size:2.1rem;text-align:center}
+  .desc{margin-top:0;text-align:center;text-wrap:balance}
+  .daily{margin-top:.9rem}
+  .daily>p{text-align:center}
+  .choose{order:3;display:flex;margin-top:.5rem;min-height:3.4rem;border-radius:1rem;font-size:1.15rem}
+  .strip{--w:clamp(12rem,min(66vw,36vh),17rem);--w:clamp(12rem,min(66vw,36svh),17rem);order:1;gap:1.6rem;padding:.25rem calc(50% - var(--w)/2) 0;scroll-padding:0}
+  .strip li{width:var(--w);scroll-snap-align:center;scroll-snap-stop:always}
+  .strip span{margin-top:.7rem;font-size:1rem;opacity:0;transition:opacity .25s}
+  .strip .now span{opacity:1}
+  .page{border-radius:.5rem;background:none;box-shadow:0 .35rem 1.1rem rgba(0,0,0,.3);opacity:.5;transform:scale(.92);transition:transform .3s var(--ease),opacity .3s}
+  .now .page{opacity:1;transform:none}
+  .dots{order:2;display:flex;justify-content:center}
+  .dots button{display:grid;place-items:center;width:1.75rem;height:2.75rem;padding:0;border:0;background:none;cursor:pointer}
+  .dots button::before{content:"";width:.5rem;height:.5rem;border-radius:1rem;background:rgba(255,252,247,.45);transition:width .25s,background .25s}
+  .dots [aria-current]::before{width:1.25rem;background:var(--f)}
+  .dots button:focus-visible{outline:3px solid #fff;border-radius:.5rem}
+}
+@media (max-width:39.99rem) and (prefers-reduced-motion:reduce){
+  .page,.strip span,.dots button::before{transition:none}
 }
