@@ -347,6 +347,7 @@ $('form').addEventListener('submit', async e => {
   } catch (err) { status = 'error'; }
   clearTimeout(timer);
   setBusy(false); note('');
+  if (status === 'sent' || status === 'waiting') dispatchEvent(new CustomEvent('ordered', { detail: pick.value }));
 
   // الجواب واحد لمن طلب أول مرة ومن طلب من قبل، حفظًا لخصوصية أصحاب البريد
   const once = 'لكل بريد أجندة واحدة، فإن طلبت من قبل فستجدها في رسالتنا السابقة.';
